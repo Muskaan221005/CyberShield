@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block heading %}
+Security Scan History
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Activity Records</h2>
+    <p>History of cybersecurity operations performed in CyberShield.</p>
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Module</th>
+            <th>Subject</th>
+            <th>Result</th>
+            <th>Severity</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for row in records %}
+
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.module }}</td>
+            <td>{{ row.subject }}</td>
+            <td>{{ row.result }}</td>
+            <td>{{ row.severity }}</td>
+            <td>{{ row.created_at }}</td>
+        </tr>
+
+    {% else %}
+
+        <tr>
+            <td colspan="6">No records available.</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,243 @@
+
+{% extends "base.html" %}
+
+{% block heading %}
+{{ module.title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>{{ module.icon }} {{ module.title }}</h2>
+    <p>{{ module.description }}</p>
+</div>
+
+<div class="form-container">
+
+{% if name == "phishing" %}
+
+    <h3>URL Phishing Analysis</h3>
+
+    <form method="POST">
+
+        <label>Enter URL</label>
+
+        <input
+            type="text"
+            name="url"
+            placeholder="https://example.com"
+            required
+        >
+
+        <button type="submit">Analyze URL</button>
+
+    </form>
+
+{% elif name == "malware" %}
+
+    <h3>Malware File Analysis</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Select File</label>
+
+        <input type="file" name="file" required>
+
+        <button type="submit">Analyze File</button>
+
+    </form>
+
+{% elif name == "network" %}
+
+    <h3>Network Event Analysis</h3>
+
+    <form method="POST">
+
+        <label>Event Type</label>
+
+        <select name="event_type">
+
+            <option value="connection">Connection</option>
+            <option value="port_scan">Port Scan</option>
+            <option value="failed_login">Failed Login</option>
+            <option value="dns">DNS Event</option>
+
+        </select>
+
+        <label>Source IP</label>
+
+        <input
+            type="text"
+            name="source"
+            placeholder="192.168.1.10"
+        >
+
+        <label>Destination IP</label>
+
+        <input
+            type="text"
+            name="destination"
+            placeholder="192.168.1.20"
+        >
+
+        <label>Port</label>
+
+        <input
+            type="number"
+            name="port"
+            placeholder="443"
+        >
+
+        <button type="submit">Analyze Network Event</button>
+
+    </form>
+
+{% elif name == "vulnerability" %}
+
+    <h3>Website Security Check</h3>
+
+    <form method="POST">
+
+        <label>Website URL</label>
+
+        <input
+            type="text"
+            name="url"
+            placeholder="https://example.com"
+            required
+        >
+
+        <button type="submit">Scan Security Headers</button>
+
+    </form>
+
+{% elif name == "forensics" %}
+
+    <h3>Digital Evidence Analysis</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Upload Evidence File</label>
+
+        <input type="file" name="file" required>
+
+        <button type="submit">Analyze Evidence</button>
+
+    </form>
+
+{% elif name == "intelligence" %}
+
+    <h3>Threat Intelligence Lookup</h3>
+
+    <form method="POST">
+
+        <label>Enter IP Address or Domain</label>
+
+        <input
+            type="text"
+            name="indicator"
+            placeholder="8.8.8.8 or example.com"
+            required
+        >
+
+        <button type="submit">Check Indicator</button>
+
+    </form>
+
+{% endif %}
+
+</div>
+
+
+{% if result %}
+
+<div class="result-container">
+
+    <h2>Analysis Result</h2>
+
+    {% if result.error %}
+
+        <p class="danger">{{ result.error }}</p>
+
+    {% endif %}
+
+    {% if result.verdict %}
+
+        <h3>Verdict: {{ result.verdict }}</h3>
+
+        <p>Risk Score: {{ result.score }}/100</p>
+
+        <h4>Detected Indicators</h4>
+
+        <ul>
+            {% for reason in result.reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+    {% if result.sha256 %}
+
+        <p><strong>Filename:</strong> {{ result.filename }}</p>
+
+        <p><strong>SHA-256:</strong></p>
+
+        <code>{{ result.sha256 }}</code>
+
+        <p><strong>File Size:</strong> {{ result.size }} bytes</p>
+
+    {% endif %}
+
+    {% if result.warning %}
+
+        <p class="danger">{{ result.warning }}</p>
+
+    {% endif %}
+
+    {% if result.event %}
+
+        <p><strong>Event:</strong> {{ result.event }}</p>
+        <p><strong>Source:</strong> {{ result.source }}</p>
+        <p><strong>Destination:</strong> {{ result.destination }}</p>
+        <p><strong>Port:</strong> {{ result.port }}</p>
+        <h3>{{ result.status }}</h3>
+
+    {% endif %}
+
+    {% if result.checks %}
+
+        <p><strong>HTTP Status:</strong> {{ result.status_code }}</p>
+
+        <h3>Security Headers</h3>
+
+        <ul>
+            {% for header, present in result.checks.items() %}
+                <li>
+                    {{ header }}:
+                    {{ "Present" if present else "Missing" }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% endif %}
+
+    {% if result.indicator %}
+
+        <p><strong>Indicator:</strong> {{ result.indicator }}</p>
+        <h3>{{ result.status }}</h3>
+        <p>{{ result.note }}</p>
+
+    {% endif %}
+
+    {% if result.note %}
+
+        <p>{{ result.note }}</p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

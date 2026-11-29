@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block heading %}
+Security Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Welcome to CyberShield</h2>
+    <p>
+        Integrated AI-Powered Cybersecurity
+        and Threat Intelligence Platform
+    </p>
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <h3>Total Scans</h3>
+        <h1>{{ stats.total }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Threat Alerts</h3>
+        <h1>{{ stats.alerts }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Files Analyzed</h3>
+        <h1>{{ stats.files }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Network Events</h3>
+        <h1>{{ stats.network }}</h1>
+    </div>
+
+</div>
+
+<h2 class="section-title">Security Modules</h2>
+
+<div class="module-grid">
+
+    {% for key, item in modules.items() %}
+
+    <a href="/module/{{ key }}" class="module-card">
+
+        <div class="module-icon">
+            {{ item.icon }}
+        </div>
+
+        <h3>{{ item.title }}</h3>
+
+        <p>{{ item.description }}</p>
+
+        <span>Open Module →</span>
+
+    </a>
+
+    {% endfor %}
+
+</div>
+
+<h2 class="section-title">Recent Security Activity</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Module</th>
+                <th>Subject</th>
+                <th>Result</th>
+                <th>Severity</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for row in history %}
+
+            <tr>
+                <td>{{ row.module }}</td>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.result }}</td>
+                <td>{{ row.severity }}</td>
+                <td>{{ row.created_at }}</td>
+            </tr>
+
+        {% else %}
+
+            <tr>
+                <td colspan="5">
+                    No security activity recorded yet.
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

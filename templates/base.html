@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🛡 CyberShield</h2>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <a href="/">Dashboard</a>
+
+    <p class="nav-heading">SECURITY MODULES</p>
+
+    <a href="/module/phishing">🎣 Phishing Detection</a>
+    <a href="/module/malware">🧪 Malware Analysis</a>
+    <a href="/module/network">🌐 Network Monitoring</a>
+    <a href="/module/vulnerability">🔍 Vulnerability Scanner</a>
+    <a href="/module/forensics">🧾 Digital Forensics</a>
+    <a href="/module/intelligence">🛰 Threat Intelligence</a>
+
+    <p class="nav-heading">REPORTS</p>
+
+    <a href="/history">Scan History</a>
+    <a href="/export">Export CSV Report</a>
+
+    <div class="sidebar-footer">
+        BCA Cybersecurity Project
+        <br>
+        <span>System Online</span>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <p class="eyebrow">CYBERSECURITY OPERATIONS CENTER</p>
+            <h1>{% block heading %}CyberShield Dashboard{% endblock %}</h1>
+        </div>
+
+        <span class="online">● ONLINE</span>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        CyberShield | Integrated Cybersecurity Platform
+    </footer>
+
+</div>
+
+</body>
+</html>
