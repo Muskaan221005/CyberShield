@@ -4,51 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}CyberShield{% endblock %}</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="app-layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="brand">
             <span class="brand-icon">🛡</span>
             <span>Cyber<span class="brand-highlight">Shield</span></span>
         </div>
 
         <div class="menu-label">MAIN MENU</div>
-        <a href="/" class="nav-link active">▦ Dashboard</a>
-        <a href="/history" class="nav-link">◷ Scan History</a>
+
+        <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+            ▦ Dashboard
+        </a>
+
+        <a href="/history" class="nav-link {% if request.path == '/history' %}active{% endif %}">
+            ◷ Scan History
+        </a>
 
         <div class="menu-label">SECURITY MODULES</div>
-        <a href="/module/phishing" class="nav-link">🎣 Phishing Detection</a>
-        <a href="/module/malware" class="nav-link">🦠 Malware Analysis</a>
-        <a href="/module/network" class="nav-link">🌐 Network Monitoring</a>
-        <a href="/module/vulnerability" class="nav-link">🔍 Vulnerability Scanner</a>
-        <a href="/module/forensics" class="nav-link">📁 Digital Forensics</a>
-        <a href="/module/intelligence" class="nav-link">⚡ Threat Intelligence</a>
+
+        <a href="/module/phishing" class="nav-link {% if request.path == '/module/phishing' %}active{% endif %}">
+            🎣 Phishing Detection
+        </a>
+
+        <a href="/module/malware" class="nav-link {% if request.path == '/module/malware' %}active{% endif %}">
+            🦠 Malware Analysis
+        </a>
+
+        <a href="/module/network" class="nav-link {% if request.path == '/module/network' %}active{% endif %}">
+            🌐 Network Monitoring
+        </a>
+
+        <a href="/module/vulnerability" class="nav-link {% if request.path == '/module/vulnerability' %}active{% endif %}">
+            🔍 Vulnerability Scanner
+        </a>
+
+        <a href="/module/forensics" class="nav-link {% if request.path == '/module/forensics' %}active{% endif %}">
+            📁 Digital Forensics
+        </a>
+
+        <a href="/module/intelligence" class="nav-link {% if request.path == '/module/intelligence' %}active{% endif %}">
+            ⚡ Threat Intelligence
+        </a>
 
         <div class="sidebar-bottom">
             <div class="status-dot"></div>
             <span>System Online</span>
             <small>CyberShield v1.0</small>
         </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="topbar">
+
             <div>
                 <div class="topbar-title">Security Operations Center</div>
-                <div class="topbar-subtitle">Integrated Cybersecurity Platform</div>
+                <div class="topbar-subtitle">
+                    Integrated Cybersecurity Platform
+                </div>
             </div>
+
             <div class="topbar-right">
                 <span class="online-badge">● ONLINE</span>
                 <span class="user-avatar">CS</span>
             </div>
+
         </header>
 
         <section class="page-content">
@@ -60,6 +97,7 @@
         </footer>
 
     </main>
+
 </div>
 
 </body>
