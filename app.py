@@ -19,10 +19,11 @@ app.secret_key = "cybershield-development-key"
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(BASE, "cybershield.db")
-
-os.makedirs("uploads", exist_ok=True)
-os.makedirs("reports", exist_ok=True)
+DB = "/tmp/cybershield.db"
+UPLOAD_FOLDER = "/tmp/uploads"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+REPORT_FOLDER = "/tmp/reports"
+os.makedirs(REPORT_FOLDER, exist_ok=True)
 
 
 # DATABASE
@@ -455,7 +456,7 @@ def history():
 # CSV REPORT
 @app.route("/export")
 def export():
-    path = os.path.join(BASE, "reports", "scan_report.csv")
+    path = os.path.join(REPORT_FOLDER, "scan_report.csv")
 
     with connect_db() as con:
         records = con.execute(
