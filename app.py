@@ -15,17 +15,21 @@ from flask import (
 )
 
 app = Flask(__name__)
-app.secret_key = "cybershield-development-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY", "cybershield-development-key"
+)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+# Writable temporary storage on Vercel
 DB = "/tmp/cybershield.db"
 UPLOAD_FOLDER = "/tmp/uploads"
 REPORT_FOLDER = "/tmp/reports"
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(REPORT_FOLDER, exist_ok=True)
+
 
 # DATABASE
 def connect_db():
@@ -37,35 +41,38 @@ def connect_db():
 def initialize_database():
     with connect_db() as con:
         con.execute("""
-        CREATE TABLE IF NOT EXISTS scans (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            module TEXT,
-            subject TEXT,
-            result TEXT,
-            severity TEXT,
-            created_at TEXT
-        )
+            CREATE TABLE IF NOT EXISTS scans (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                module TEXT,
+                subject TEXT,
+                result TEXT,
+                severity TEXT,
+                created_at TEXT
+            )
         """)
 
         con.execute("""
-        CREATE TABLE IF NOT EXISTS evidence (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            filename TEXT,
-            sha256 TEXT,
-            size INTEGER,
-            created_at TEXT
-        )
+            CREATE TABLE IF NOT EXISTS evidence (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                filename TEXT,
+                sha256 TEXT,
+                size INTEGER,
+                created_at TEXT
+            )
         """)
 
 
 def save_scan(module, subject, result, severity="INFO"):
     with connect_db() as con:
         con.execute("""
-        INSERT INTO scans
-        (module, subject, result, severity, created_at)
-        VALUES (?, ?, ?, ?, ?)
+            INSERT INTO scans
+            (module, subject, result, severity, created_at)
+            VALUES (?, ?, ?, ?, ?)
         """, (
-            module, subject, result, severity,
+            module,
+            subject,
+            result,
+            severity,
             datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ))
 
@@ -140,11 +147,16 @@ def analyze_phishing(url):
         "secure", "password", "bank", "free"
     ]
 
-    found = [word for word in suspicious_words if word in url.lower()]
+    found = [
+        word for word in suspicious_words
+        if word in url.lower()
+    ]
 
     if found:
         score += min(20, 5 * len(found))
-        reasons.append("Suspicious keywords: " + ", ".join(found))
+        reasons.append(
+            "Suspicious keywords: " + ", ".join(found)
+        )
 
     score = min(score, 100)
 
@@ -163,7 +175,9 @@ def analyze_phishing(url):
     return {
         "verdict": verdict,
         "score": score,
-        "reasons": reasons or ["No basic warning indicators detected."]
+        "reasons": reasons or [
+            "No basic warning indicators detected."
+        ]
     }
 
 
@@ -194,7 +208,9 @@ def analyze_malware(file):
     ]
 
     if os.path.splitext(filename)[1].lower() in suspicious_extensions:
-        result["warning"] = "Executable or script extension detected."
+        result["warning"] = (
+            "Executable or script extension detected."
+        )
 
     save_scan("Malware", filename, "File hash calculated")
 
@@ -205,8 +221,10 @@ def analyze_malware(file):
 def analyze_network(event_type, source, destination, port):
     try:
         port = int(port) if port else 0
+
         if port < 0 or port > 65535:
             return {"error": "Invalid port number."}
+
     except ValueError:
         return {"error": "Port must be numeric."}
 
@@ -247,7 +265,9 @@ def scan_website(url):
             candidate,
             timeout=7,
             allow_redirects=True,
-            headers={"User-Agent": "CyberShield-Academic-Scanner"}
+            headers={
+                "User-Agent": "CyberShield-Academic-Scanner"
+            }
         )
 
         headers = response.headers
@@ -265,7 +285,10 @@ def scan_website(url):
                 "Referrer-Policy" in headers
         }
 
-        missing = [key for key, value in checks.items() if not value]
+        missing = [
+            key for key, value in checks.items()
+            if not value
+        ]
 
         result = {
             "url": candidate,
@@ -275,7 +298,8 @@ def scan_website(url):
         }
 
         save_scan(
-            "Vulnerability", candidate,
+            "Vulnerability",
+            candidate,
             "Header review completed",
             "WARNING" if missing else "INFO"
         )
@@ -302,11 +326,13 @@ def analyze_evidence(file):
 
     with connect_db() as con:
         con.execute("""
-        INSERT INTO evidence
-        (filename, sha256, size, created_at)
-        VALUES (?, ?, ?, ?)
+            INSERT INTO evidence
+            (filename, sha256, size, created_at)
+            VALUES (?, ?, ?, ?)
         """, (
-            filename, digest, size,
+            filename,
+            digest,
+            size,
             datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ))
 
@@ -345,7 +371,11 @@ def analyze_intelligence(indicator):
         "note": "No live threat reputation lookup was performed."
     }
 
-    save_scan("Threat Intelligence", indicator, "Indicator validated")
+    save_scan(
+        "Threat Intelligence",
+        indicator,
+        "Indicator validated"
+    )
 
     return result
 
@@ -359,7 +389,8 @@ def dashboard():
         ).fetchone()[0]
 
         alerts = con.execute(
-            "SELECT COUNT(*) FROM scans WHERE severity IN ('HIGH','WARNING')"
+            "SELECT COUNT(*) FROM scans "
+            "WHERE severity IN ('HIGH','WARNING')"
         ).fetchone()[0]
 
         files = con.execute(
@@ -370,7 +401,7 @@ def dashboard():
             "SELECT COUNT(*) FROM scans WHERE module='Network'"
         ).fetchone()[0]
 
-        history = con.execute(
+        history_records = con.execute(
             "SELECT * FROM scans ORDER BY id DESC LIMIT 7"
         ).fetchall()
 
@@ -384,7 +415,10 @@ def dashboard():
     return render_template(
         "dashboard.html",
         stats=stats,
-        history=history,
+        total_scans=total,
+        threat_alerts=alerts,
+        network_events=network,
+        history=history_records,
         modules=MODULES
     )
 
@@ -400,10 +434,14 @@ def module(name):
     if request.method == "POST":
 
         if name == "phishing":
-            result = analyze_phishing(request.form.get("url", ""))
+            result = analyze_phishing(
+                request.form.get("url", "")
+            )
 
         elif name == "malware":
-            result = analyze_malware(request.files.get("file"))
+            result = analyze_malware(
+                request.files.get("file")
+            )
 
         elif name == "network":
             result = analyze_network(
@@ -414,10 +452,14 @@ def module(name):
             )
 
         elif name == "vulnerability":
-            result = scan_website(request.form.get("url", ""))
+            result = scan_website(
+                request.form.get("url", "")
+            )
 
         elif name == "forensics":
-            result = analyze_evidence(request.files.get("file"))
+            result = analyze_evidence(
+                request.files.get("file")
+            )
 
         elif name == "intelligence":
             result = analyze_intelligence(
@@ -426,8 +468,13 @@ def module(name):
 
     with connect_db() as con:
         records = con.execute(
-            "SELECT * FROM scans WHERE module=? ORDER BY id DESC LIMIT 10",
-            (MODULES[name]["title"].replace("AI ", "").replace(" File Analysis", ""),)
+            "SELECT * FROM scans WHERE module=? "
+            "ORDER BY id DESC LIMIT 10",
+            (
+                MODULES[name]["title"]
+                .replace("AI ", "")
+                .replace(" File Analysis", ""),
+            )
         ).fetchall()
 
     return render_template(
@@ -457,7 +504,9 @@ def history():
 # CSV REPORT
 @app.route("/export")
 def export():
-    path = os.path.join(REPORT_FOLDER, "scan_report.csv")
+    path = os.path.join(
+        REPORT_FOLDER, "scan_report.csv"
+    )
 
     with connect_db() as con:
         records = con.execute(
@@ -466,6 +515,7 @@ def export():
 
     with open(path, "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
+
         writer.writerow([
             "ID", "Module", "Subject",
             "Result", "Severity", "Date"
@@ -483,6 +533,7 @@ def file_too_large(error):
 
 
 initialize_database()
+
 
 if __name__ == "__main__":
     app.run(debug=True)

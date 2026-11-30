@@ -1,56 +1,94 @@
-
 {% extends "base.html" %}
-
-{% block heading %}
-Security Scan History
-{% endblock %}
 
 {% block content %}
 
-<div class="welcome">
-    <h2>Activity Records</h2>
-    <p>History of cybersecurity operations performed in CyberShield.</p>
+<div class="welcome-section">
+    <p class="eyebrow">SECURITY ACTIVITY</p>
+    <h1 class="section-heading">Scan History</h1>
+    <p style="color:#94a3b8; margin-top:8px;">
+        View previously recorded security analysis activities.
+    </p>
 </div>
 
-<div class="table-container">
+<div class="activity-heading">
+    <h2 class="module-heading">All Recorded Scans</h2>
 
-<table>
+    <a href="{{ url_for('export') }}" class="module-button">
+        Export CSV Report
+    </a>
+</div>
 
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Module</th>
-            <th>Subject</th>
-            <th>Result</th>
-            <th>Severity</th>
-            <th>Date</th>
-        </tr>
-    </thead>
+<div class="activity-panel" style="overflow-x:auto;">
 
-    <tbody>
+    {% if records %}
 
-    {% for row in records %}
+    <table style="width:100%; border-collapse:collapse; min-width:650px;">
 
-        <tr>
-            <td>{{ row.id }}</td>
-            <td>{{ row.module }}</td>
-            <td>{{ row.subject }}</td>
-            <td>{{ row.result }}</td>
-            <td>{{ row.severity }}</td>
-            <td>{{ row.created_at }}</td>
-        </tr>
+        <thead>
+            <tr style="color:#60a5fa; text-align:left;">
+                <th style="padding:14px;">ID</th>
+                <th style="padding:14px;">Module</th>
+                <th style="padding:14px;">Subject</th>
+                <th style="padding:14px;">Result</th>
+                <th style="padding:14px;">Severity</th>
+                <th style="padding:14px;">Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for record in records %}
+
+            <tr style="border-top:1px solid #263449;">
+
+                <td style="padding:14px;">
+                    {{ record.id }}
+                </td>
+
+                <td style="padding:14px;">
+                    {{ record.module }}
+                </td>
+
+                <td style="padding:14px; overflow-wrap:anywhere;">
+                    {{ record.subject }}
+                </td>
+
+                <td style="padding:14px;">
+                    {{ record.result }}
+                </td>
+
+                <td style="padding:14px;">
+                    {% if record.severity == "HIGH" %}
+                        <span style="color:#f87171;">HIGH</span>
+                    {% elif record.severity == "WARNING" %}
+                        <span style="color:#fbbf24;">WARNING</span>
+                    {% else %}
+                        <span style="color:#4ade80;">INFO</span>
+                    {% endif %}
+                </td>
+
+                <td style="padding:14px; white-space:nowrap;">
+                    {{ record.created_at }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
 
     {% else %}
 
-        <tr>
-            <td colspan="6">No records available.</td>
-        </tr>
+    <div class="activity-empty">
+        <h3>No Scan History Available</h3>
+        <p style="margin-top:8px;">
+            Run an analysis from any security module to see records here.
+        </p>
+    </div>
 
-    {% endfor %}
-
-    </tbody>
-
-</table>
+    {% endif %}
 
 </div>
 

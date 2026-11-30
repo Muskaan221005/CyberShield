@@ -1,243 +1,250 @@
-
 {% extends "base.html" %}
-
-{% block heading %}
-{{ module.title }}
-{% endblock %}
 
 {% block content %}
 
-<div class="welcome">
-    <h2>{{ module.icon }} {{ module.title }}</h2>
-    <p>{{ module.description }}</p>
+<div class="welcome-section">
+    <p class="eyebrow">CYBERSHIELD SECURITY MODULE</p>
+    <h1 class="section-heading">{{ module.title }}</h1>
+    <p style="color: #94a3b8; margin-top: 8px;">
+        {{ module.description }}
+    </p>
 </div>
 
-<div class="form-container">
+<div class="module-card" style="max-width: 850px; margin-bottom: 30px;">
 
-{% if name == "phishing" %}
+    {% if name == "phishing" %}
 
-    <h3>URL Phishing Analysis</h3>
+        <h3>🎣 Phishing URL Detection</h3>
+        <p>Enter a website URL to check for basic phishing indicators.</p>
 
-    <form method="POST">
+        <form method="POST">
+            <label>Website URL</label>
+            <input type="text" name="url"
+                   placeholder="https://example.com"
+                   required
+                   style="width:100%; padding:12px; margin:12px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-        <label>Enter URL</label>
+            <button type="submit" class="module-button">
+                Analyze URL
+            </button>
+        </form>
 
-        <input
-            type="text"
-            name="url"
-            placeholder="https://example.com"
-            required
-        >
+    {% elif name == "malware" %}
 
-        <button type="submit">Analyze URL</button>
+        <h3>🧪 Malware File Analysis</h3>
+        <p>Upload a file to calculate its SHA-256 hash.</p>
 
-    </form>
+        <form method="POST" enctype="multipart/form-data">
+            <label>Select File</label>
+            <input type="file" name="file" required
+                   style="display:block; margin:15px 0;">
 
-{% elif name == "malware" %}
+            <button type="submit" class="module-button">
+                Analyze File
+            </button>
+        </form>
 
-    <h3>Malware File Analysis</h3>
+    {% elif name == "network" %}
 
-    <form method="POST" enctype="multipart/form-data">
+        <h3>🌐 Network Event Monitoring</h3>
+        <p>Enter network event details for a basic security review.</p>
 
-        <label>Select File</label>
+        <form method="POST">
 
-        <input type="file" name="file" required>
+            <label>Event Type</label>
+            <select name="event_type" required
+                    style="width:100%; padding:12px; margin:10px 0;
+                    background:#0b1120; color:white;
+                    border:1px solid #263449; border-radius:7px;">
+                <option value="normal">Normal Activity</option>
+                <option value="port_scan">Port Scan</option>
+                <option value="failed_login">Failed Login</option>
+            </select>
 
-        <button type="submit">Analyze File</button>
+            <label>Source IP</label>
+            <input type="text" name="source"
+                   placeholder="192.168.1.10" required
+                   style="width:100%; padding:12px; margin:10px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-    </form>
+            <label>Destination IP</label>
+            <input type="text" name="destination"
+                   placeholder="192.168.1.20" required
+                   style="width:100%; padding:12px; margin:10px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-{% elif name == "network" %}
+            <label>Port Number</label>
+            <input type="number" name="port"
+                   placeholder="443" min="0" max="65535"
+                   style="width:100%; padding:12px; margin:10px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-    <h3>Network Event Analysis</h3>
+            <button type="submit" class="module-button">
+                Analyze Network Event
+            </button>
+        </form>
 
-    <form method="POST">
+    {% elif name == "vulnerability" %}
 
-        <label>Event Type</label>
+        <h3>🔍 Website Security Scanner</h3>
+        <p>Check a website's HTTP security headers.</p>
 
-        <select name="event_type">
+        <form method="POST">
+            <label>Website URL</label>
+            <input type="text" name="url"
+                   placeholder="https://example.com"
+                   required
+                   style="width:100%; padding:12px; margin:12px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-            <option value="connection">Connection</option>
-            <option value="port_scan">Port Scan</option>
-            <option value="failed_login">Failed Login</option>
-            <option value="dns">DNS Event</option>
+            <button type="submit" class="module-button">
+                Scan Website
+            </button>
+        </form>
 
-        </select>
+    {% elif name == "forensics" %}
 
-        <label>Source IP</label>
+        <h3>🧾 Digital Evidence Analysis</h3>
+        <p>Upload a file to calculate and record its SHA-256 hash.</p>
 
-        <input
-            type="text"
-            name="source"
-            placeholder="192.168.1.10"
-        >
+        <form method="POST" enctype="multipart/form-data">
+            <label>Select Evidence File</label>
+            <input type="file" name="file" required
+                   style="display:block; margin:15px 0;">
 
-        <label>Destination IP</label>
+            <button type="submit" class="module-button">
+                Verify Evidence
+            </button>
+        </form>
 
-        <input
-            type="text"
-            name="destination"
-            placeholder="192.168.1.20"
-        >
+    {% elif name == "intelligence" %}
 
-        <label>Port</label>
+        <h3>🛰️ Threat Intelligence</h3>
+        <p>Enter an IP address or domain for format validation.</p>
 
-        <input
-            type="number"
-            name="port"
-            placeholder="443"
-        >
+        <form method="POST">
+            <label>IP Address or Domain</label>
+            <input type="text" name="indicator"
+                   placeholder="8.8.8.8 or example.com"
+                   required
+                   style="width:100%; padding:12px; margin:12px 0;
+                   background:#0b1120; color:white;
+                   border:1px solid #263449; border-radius:7px;">
 
-        <button type="submit">Analyze Network Event</button>
+            <button type="submit" class="module-button">
+                Analyze Indicator
+            </button>
+        </form>
 
-    </form>
-
-{% elif name == "vulnerability" %}
-
-    <h3>Website Security Check</h3>
-
-    <form method="POST">
-
-        <label>Website URL</label>
-
-        <input
-            type="text"
-            name="url"
-            placeholder="https://example.com"
-            required
-        >
-
-        <button type="submit">Scan Security Headers</button>
-
-    </form>
-
-{% elif name == "forensics" %}
-
-    <h3>Digital Evidence Analysis</h3>
-
-    <form method="POST" enctype="multipart/form-data">
-
-        <label>Upload Evidence File</label>
-
-        <input type="file" name="file" required>
-
-        <button type="submit">Analyze Evidence</button>
-
-    </form>
-
-{% elif name == "intelligence" %}
-
-    <h3>Threat Intelligence Lookup</h3>
-
-    <form method="POST">
-
-        <label>Enter IP Address or Domain</label>
-
-        <input
-            type="text"
-            name="indicator"
-            placeholder="8.8.8.8 or example.com"
-            required
-        >
-
-        <button type="submit">Check Indicator</button>
-
-    </form>
-
-{% endif %}
+    {% endif %}
 
 </div>
 
 
 {% if result %}
 
-<div class="result-container">
+<div class="activity-panel" style="margin-bottom:30px;">
 
-    <h2>Analysis Result</h2>
+    <h2 class="module-heading">Analysis Results</h2>
 
     {% if result.error %}
 
-        <p class="danger">{{ result.error }}</p>
+        <p style="color:#f87171;">
+            {{ result.error }}
+        </p>
 
-    {% endif %}
+    {% else %}
 
-    {% if result.verdict %}
+        {% for key, value in result.items() %}
 
-        <h3>Verdict: {{ result.verdict }}</h3>
+            <div style="padding:12px 0; border-bottom:1px solid #263449;">
 
-        <p>Risk Score: {{ result.score }}/100</p>
+                <strong style="color:#60a5fa;">
+                    {{ key.replace("_", " ")|title }}
+                </strong>
 
-        <h4>Detected Indicators</h4>
+                {% if value is mapping %}
 
-        <ul>
-            {% for reason in result.reasons %}
-                <li>{{ reason }}</li>
-            {% endfor %}
-        </ul>
+                    <ul style="margin:10px 0 0 20px;">
+                        {% for subkey, subvalue in value.items() %}
+                            <li style="margin:6px 0;">
+                                {{ subkey }}:
+                                {{ subvalue }}
+                            </li>
+                        {% endfor %}
+                    </ul>
 
-    {% endif %}
+                {% elif value is iterable and value is not string %}
 
-    {% if result.sha256 %}
+                    <ul style="margin:10px 0 0 20px;">
+                        {% for item in value %}
+                            <li style="margin:6px 0;">
+                                {{ item }}
+                            </li>
+                        {% endfor %}
+                    </ul>
 
-        <p><strong>Filename:</strong> {{ result.filename }}</p>
+                {% else %}
 
-        <p><strong>SHA-256:</strong></p>
+                    <p style="margin-top:7px; overflow-wrap:anywhere;">
+                        {{ value }}
+                    </p>
 
-        <code>{{ result.sha256 }}</code>
+                {% endif %}
 
-        <p><strong>File Size:</strong> {{ result.size }} bytes</p>
+            </div>
 
-    {% endif %}
-
-    {% if result.warning %}
-
-        <p class="danger">{{ result.warning }}</p>
-
-    {% endif %}
-
-    {% if result.event %}
-
-        <p><strong>Event:</strong> {{ result.event }}</p>
-        <p><strong>Source:</strong> {{ result.source }}</p>
-        <p><strong>Destination:</strong> {{ result.destination }}</p>
-        <p><strong>Port:</strong> {{ result.port }}</p>
-        <h3>{{ result.status }}</h3>
-
-    {% endif %}
-
-    {% if result.checks %}
-
-        <p><strong>HTTP Status:</strong> {{ result.status_code }}</p>
-
-        <h3>Security Headers</h3>
-
-        <ul>
-            {% for header, present in result.checks.items() %}
-                <li>
-                    {{ header }}:
-                    {{ "Present" if present else "Missing" }}
-                </li>
-            {% endfor %}
-        </ul>
-
-    {% endif %}
-
-    {% if result.indicator %}
-
-        <p><strong>Indicator:</strong> {{ result.indicator }}</p>
-        <h3>{{ result.status }}</h3>
-        <p>{{ result.note }}</p>
-
-    {% endif %}
-
-    {% if result.note %}
-
-        <p>{{ result.note }}</p>
+        {% endfor %}
 
     {% endif %}
 
 </div>
 
 {% endif %}
+
+
+<div class="activity-heading">
+    <h2 class="module-heading">Recent Module Activity</h2>
+    <a href="{{ url_for('history') }}" class="view-all">
+        View History
+    </a>
+</div>
+
+<div class="activity-panel">
+
+    {% if records %}
+
+        {% for record in records %}
+            <div class="activity-item">
+
+                <div>
+                    <strong>{{ record.subject }}</strong>
+                    <p style="color:#94a3b8; font-size:12px; margin-top:6px;">
+                        {{ record.created_at }}
+                    </p>
+                </div>
+
+                <span class="activity-status">
+                    {{ record.severity }}
+                </span>
+
+            </div>
+        {% endfor %}
+
+    {% else %}
+
+        <div class="activity-empty">
+            No activity recorded for this module yet.
+        </div>
+
+    {% endif %}
+
+</div>
 
 {% endblock %}

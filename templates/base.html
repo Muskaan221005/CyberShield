@@ -7,10 +7,12 @@
 
     <title>{% block title %}CyberShield{% endblock %}</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body>
@@ -27,37 +29,45 @@
 
         <div class="menu-label">MAIN MENU</div>
 
-        <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+        <a href="/"
+           class="nav-link {% if request.path == '/' %}active{% endif %}">
             ▦ Dashboard
         </a>
 
-        <a href="/history" class="nav-link {% if request.path == '/history' %}active{% endif %}">
+        <a href="/history"
+           class="nav-link {% if request.path == '/history' %}active{% endif %}">
             ◷ Scan History
         </a>
 
         <div class="menu-label">SECURITY MODULES</div>
 
-        <a href="/module/phishing" class="nav-link {% if request.path == '/module/phishing' %}active{% endif %}">
+        <a href="/module/phishing"
+           class="nav-link {% if request.path == '/module/phishing' %}active{% endif %}">
             🎣 Phishing Detection
         </a>
 
-        <a href="/module/malware" class="nav-link {% if request.path == '/module/malware' %}active{% endif %}">
+        <a href="/module/malware"
+           class="nav-link {% if request.path == '/module/malware' %}active{% endif %}">
             🦠 Malware Analysis
         </a>
 
-        <a href="/module/network" class="nav-link {% if request.path == '/module/network' %}active{% endif %}">
+        <a href="/module/network"
+           class="nav-link {% if request.path == '/module/network' %}active{% endif %}">
             🌐 Network Monitoring
         </a>
 
-        <a href="/module/vulnerability" class="nav-link {% if request.path == '/module/vulnerability' %}active{% endif %}">
+        <a href="/module/vulnerability"
+           class="nav-link {% if request.path == '/module/vulnerability' %}active{% endif %}">
             🔍 Vulnerability Scanner
         </a>
 
-        <a href="/module/forensics" class="nav-link {% if request.path == '/module/forensics' %}active{% endif %}">
+        <a href="/module/forensics"
+           class="nav-link {% if request.path == '/module/forensics' %}active{% endif %}">
             📁 Digital Forensics
         </a>
 
-        <a href="/module/intelligence" class="nav-link {% if request.path == '/module/intelligence' %}active{% endif %}">
+        <a href="/module/intelligence"
+           class="nav-link {% if request.path == '/module/intelligence' %}active{% endif %}">
             ⚡ Threat Intelligence
         </a>
 
@@ -75,7 +85,10 @@
         <header class="topbar">
 
             <div>
-                <div class="topbar-title">Security Operations Center</div>
+                <div class="topbar-title">
+                    Security Operations Center
+                </div>
+
                 <div class="topbar-subtitle">
                     Integrated Cybersecurity Platform
                 </div>

@@ -18,7 +18,7 @@
 <!-- PLATFORM OVERVIEW -->
 <div class="section-heading">
     <h2>Platform Overview</h2>
-    <span class="live-label">● Live Dashboard</span>
+    <span class="live-label">● SYSTEM ONLINE</span>
 </div>
 
 <div class="stats-grid">
@@ -43,7 +43,7 @@
 
     <div class="stat-card">
         <div class="stat-top">
-            <span>Modules</span>
+            <span>Security Modules</span>
             <span class="stat-icon purple">▦</span>
         </div>
         <h2>06</h2>
@@ -65,7 +65,7 @@
 <div class="section-heading module-heading">
     <div>
         <h2>Security Modules</h2>
-        <p>Choose a module to perform a security analysis.</p>
+        <p>Select a module to perform a security analysis.</p>
     </div>
 </div>
 
@@ -75,7 +75,7 @@
         <div class="module-icon">🎣</div>
         <h3>AI Phishing Detection</h3>
         <p>Analyze suspicious URLs and identify potential phishing indicators.</p>
-        <a href="/module/phishing" class="module-button">
+        <a href="{{ url_for('module', name='phishing') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -84,7 +84,7 @@
         <div class="module-icon">🦠</div>
         <h3>Malware Analysis</h3>
         <p>Examine file metadata and calculate SHA-256 file hashes.</p>
-        <a href="/module/malware" class="module-button">
+        <a href="{{ url_for('module', name='malware') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -93,7 +93,7 @@
         <div class="module-icon">🌐</div>
         <h3>Network Monitoring</h3>
         <p>Review network events and identify suspicious activity.</p>
-        <a href="/module/network" class="module-button">
+        <a href="{{ url_for('module', name='network') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -102,7 +102,7 @@
         <div class="module-icon">🔍</div>
         <h3>Vulnerability Scanner</h3>
         <p>Inspect websites for selected security headers and weaknesses.</p>
-        <a href="/module/vulnerability" class="module-button">
+        <a href="{{ url_for('module', name='vulnerability') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -111,7 +111,7 @@
         <div class="module-icon">📁</div>
         <h3>Digital Forensics</h3>
         <p>Record digital evidence details and verify file integrity.</p>
-        <a href="/module/forensics" class="module-button">
+        <a href="{{ url_for('module', name='forensics') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -120,7 +120,7 @@
         <div class="module-icon">⚡</div>
         <h3>Threat Intelligence</h3>
         <p>Validate IP addresses, URLs and domain indicators.</p>
-        <a href="/module/intelligence" class="module-button">
+        <a href="{{ url_for('module', name='intelligence') }}" class="module-button">
             Open Module <span>→</span>
         </a>
     </div>
@@ -130,15 +130,41 @@
 <!-- RECENT ACTIVITY -->
 <div class="section-heading activity-heading">
     <h2>Recent Security Activity</h2>
-    <a href="/history" class="view-all">View All →</a>
+    <a href="{{ url_for('history') }}" class="view-all">
+        View All →
+    </a>
 </div>
 
 <div class="activity-panel">
-    <div class="activity-empty">
-        <span>◷</span>
-        <h3>No recent activity</h3>
-        <p>Your security scan records will appear here.</p>
-    </div>
+
+    {% if history %}
+
+        <div class="activity-list">
+            {% for item in history %}
+                <div class="activity-item">
+                    <div>
+                        <h3>{{ item['module'] }}</h3>
+                        <p>{{ item['subject'] }}</p>
+                        <small>{{ item['created_at'] }}</small>
+                    </div>
+
+                    <span class="activity-status">
+                        {{ item['severity'] }}
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="activity-empty">
+            <span>◷</span>
+            <h3>No recent activity</h3>
+            <p>Your security scan records will appear here.</p>
+        </div>
+
+    {% endif %}
+
 </div>
 
 {% endblock %}
