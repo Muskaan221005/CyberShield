@@ -351,10 +351,7 @@ def analyze_intelligence(indicator):
 
 
 # DASHBOARD
-# DASHBOARD
 @app.route("/")
-@app.route("/api/index")
-@app.route("/api/index/")
 def dashboard():
     with connect_db() as con:
         total = con.execute(
