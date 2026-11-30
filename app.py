@@ -19,12 +19,13 @@ app.secret_key = "cybershield-development-key"
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+
 DB = "/tmp/cybershield.db"
 UPLOAD_FOLDER = "/tmp/uploads"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 REPORT_FOLDER = "/tmp/reports"
-os.makedirs(REPORT_FOLDER, exist_ok=True)
 
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(REPORT_FOLDER, exist_ok=True)
 
 # DATABASE
 def connect_db():
