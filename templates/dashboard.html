@@ -1,110 +1,128 @@
 
 {% extends "base.html" %}
 
-{% block heading %}
-Security Dashboard
-{% endblock %}
+{% block title %}Dashboard | CyberShield{% endblock %}
 
 {% block content %}
 
-<div class="welcome">
-    <h2>Welcome to CyberShield</h2>
-    <p>
-        Integrated AI-Powered Cybersecurity
-        and Threat Intelligence Platform
-    </p>
+<div class="welcome-section">
+    <div>
+        <span class="eyebrow">CYBERSECURITY OPERATIONS CENTER</span>
+        <h1>Security Dashboard</h1>
+        <p>Monitor security activities and manage your cybersecurity tools.</p>
+    </div>
+    <div class="welcome-icon">🛡️</div>
 </div>
 
-<div class="stats">
+<div class="section-heading">
+    <h2>Platform Overview</h2>
+    <span class="live-label">● Live Dashboard</span>
+</div>
 
-    <div class="card">
-        <h3>Total Scans</h3>
-        <h1>{{ stats.total }}</h1>
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Scans</span>
+            <span class="stat-icon blue">⌕</span>
+        </div>
+        <h2>{{ total_scans|default(0) }}</h2>
+        <p>Security scans recorded</p>
     </div>
 
-    <div class="card">
-        <h3>Threat Alerts</h3>
-        <h1>{{ stats.alerts }}</h1>
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Threat Alerts</span>
+            <span class="stat-icon red">⚠</span>
+        </div>
+        <h2>{{ threat_alerts|default(0) }}</h2>
+        <p>Potential threats detected</p>
     </div>
 
-    <div class="card">
-        <h3>Files Analyzed</h3>
-        <h1>{{ stats.files }}</h1>
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Modules</span>
+            <span class="stat-icon purple">▦</span>
+        </div>
+        <h2>06</h2>
+        <p>Available security modules</p>
     </div>
 
-    <div class="card">
-        <h3>Network Events</h3>
-        <h1>{{ stats.network }}</h1>
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Network Events</span>
+            <span class="stat-icon green">⌁</span>
+        </div>
+        <h2>{{ network_events|default(0) }}</h2>
+        <p>Events recorded</p>
     </div>
 
 </div>
 
-<h2 class="section-title">Security Modules</h2>
+<div class="section-heading module-heading">
+    <div>
+        <h2>Security Modules</h2>
+        <p>Choose a module to perform a security analysis.</p>
+    </div>
+</div>
 
 <div class="module-grid">
 
-    {% for key, item in modules.items() %}
+    <div class="module-card">
+        <div class="module-icon">🎣</div>
+        <h3>AI Phishing Detection</h3>
+        <p>Analyze suspicious URLs and identify potential phishing indicators.</p>
+        <a href="/module/phishing" class="module-button">Open Module <span>→</span></a>
+    </div>
 
-    <a href="/module/{{ key }}" class="module-card">
+    <div class="module-card">
+        <div class="module-icon">🦠</div>
+        <h3>Malware Analysis</h3>
+        <p>Examine file metadata and calculate SHA-256 file hashes.</p>
+        <a href="/module/malware" class="module-button">Open Module <span>→</span></a>
+    </div>
 
-        <div class="module-icon">
-            {{ item.icon }}
-        </div>
+    <div class="module-card">
+        <div class="module-icon">🌐</div>
+        <h3>Network Monitoring</h3>
+        <p>Review network events and identify suspicious activity.</p>
+        <a href="/module/network" class="module-button">Open Module <span>→</span></a>
+    </div>
 
-        <h3>{{ item.title }}</h3>
+    <div class="module-card">
+        <div class="module-icon">🔍</div>
+        <h3>Vulnerability Scanner</h3>
+        <p>Inspect websites for selected security headers and weaknesses.</p>
+        <a href="/module/vulnerability" class="module-button">Open Module <span>→</span></a>
+    </div>
 
-        <p>{{ item.description }}</p>
+    <div class="module-card">
+        <div class="module-icon">📁</div>
+        <h3>Digital Forensics</h3>
+        <p>Record digital evidence details and verify file integrity.</p>
+        <a href="/module/forensics" class="module-button">Open Module <span>→</span></a>
+    </div>
 
-        <span>Open Module →</span>
-
-    </a>
-
-    {% endfor %}
+    <div class="module-card">
+        <div class="module-icon">⚡</div>
+        <h3>Threat Intelligence</h3>
+        <p>Validate IP addresses, URLs and domain indicators.</p>
+        <a href="/module/intelligence" class="module-button">Open Module <span>→</span></a>
+    </div>
 
 </div>
 
-<h2 class="section-title">Recent Security Activity</h2>
+<div class="section-heading activity-heading">
+    <h2>Recent Security Activity</h2>
+    <a href="/history" class="view-all">View All →</a>
+</div>
 
-<div class="table-container">
-
-    <table>
-
-        <thead>
-            <tr>
-                <th>Module</th>
-                <th>Subject</th>
-                <th>Result</th>
-                <th>Severity</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-        {% for row in history %}
-
-            <tr>
-                <td>{{ row.module }}</td>
-                <td>{{ row.subject }}</td>
-                <td>{{ row.result }}</td>
-                <td>{{ row.severity }}</td>
-                <td>{{ row.created_at }}</td>
-            </tr>
-
-        {% else %}
-
-            <tr>
-                <td colspan="5">
-                    No security activity recorded yet.
-                </td>
-            </tr>
-
-        {% endfor %}
-
-        </tbody>
-
-    </table>
-
+<div class="activity-panel">
+    <div class="activity-empty">
+        <span>◷</span>
+        <h3>No recent activity</h3>
+        <p>Your security scan records will appear here.</p>
+    </div>
 </div>
 
 {% endblock %}

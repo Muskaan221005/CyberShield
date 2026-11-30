@@ -4,62 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>CyberShield</title>
-
+    <title>{% block title %}CyberShield{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<div class="sidebar">
+<div class="app-layout">
 
-    <h2>🛡 CyberShield</h2>
-
-    <p class="nav-heading">MAIN MENU</p>
-
-    <a href="/">Dashboard</a>
-
-    <p class="nav-heading">SECURITY MODULES</p>
-
-    <a href="/module/phishing">🎣 Phishing Detection</a>
-    <a href="/module/malware">🧪 Malware Analysis</a>
-    <a href="/module/network">🌐 Network Monitoring</a>
-    <a href="/module/vulnerability">🔍 Vulnerability Scanner</a>
-    <a href="/module/forensics">🧾 Digital Forensics</a>
-    <a href="/module/intelligence">🛰 Threat Intelligence</a>
-
-    <p class="nav-heading">REPORTS</p>
-
-    <a href="/history">Scan History</a>
-    <a href="/export">Export CSV Report</a>
-
-    <div class="sidebar-footer">
-        BCA Cybersecurity Project
-        <br>
-        <span>System Online</span>
-    </div>
-
-</div>
-
-<div class="main">
-
-    <header>
-        <div>
-            <p class="eyebrow">CYBERSECURITY OPERATIONS CENTER</p>
-            <h1>{% block heading %}CyberShield Dashboard{% endblock %}</h1>
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🛡</span>
+            <span>Cyber<span class="brand-highlight">Shield</span></span>
         </div>
 
-        <span class="online">● ONLINE</span>
-    </header>
+        <div class="menu-label">MAIN MENU</div>
+        <a href="/" class="nav-link active">▦ Dashboard</a>
+        <a href="/history" class="nav-link">◷ Scan History</a>
 
-    {% block content %}
-    {% endblock %}
+        <div class="menu-label">SECURITY MODULES</div>
+        <a href="/module/phishing" class="nav-link">🎣 Phishing Detection</a>
+        <a href="/module/malware" class="nav-link">🦠 Malware Analysis</a>
+        <a href="/module/network" class="nav-link">🌐 Network Monitoring</a>
+        <a href="/module/vulnerability" class="nav-link">🔍 Vulnerability Scanner</a>
+        <a href="/module/forensics" class="nav-link">📁 Digital Forensics</a>
+        <a href="/module/intelligence" class="nav-link">⚡ Threat Intelligence</a>
 
-    <footer>
-        CyberShield | Integrated Cybersecurity Platform
-    </footer>
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>System Online</span>
+            <small>CyberShield v1.0</small>
+        </div>
+    </aside>
 
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="topbar-title">Security Operations Center</div>
+                <div class="topbar-subtitle">Integrated Cybersecurity Platform</div>
+            </div>
+            <div class="topbar-right">
+                <span class="online-badge">● ONLINE</span>
+                <span class="user-avatar">CS</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            CyberShield © 2026 | Integrated Cybersecurity Platform
+        </footer>
+
+    </main>
 </div>
 
 </body>
